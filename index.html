@@ -1,1578 +1,1012 @@
+
+Haameem Ishfaq <haameemishfaq@gmail.com>
+1:22 PM (0 minutes ago)
+to me
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="Wrestleflow" />
-<meta name="theme-color" content="#0A0A0C" />
-<title>Wrestleflow — Film Room & AI Mat Coach</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet" />
+<meta name="theme-color" content="#09090b" />
+<title>WRESTLEFLOW V3.0 PRO</title>
+<script src="https://cdn.tailwindcss.com"></script>
 <style>
-:root {
---bg: #09090B;
---surface: #141418;
---surface-2: #1E1E24;
---red: #FF2438;
---red-dark: #B80D1E;
---yellow: #FFD60A;
---green: #22C55E;
---blue: #38BDF8;
---text: #FAFAFA;
---muted: #A1A1AA;
---border: #000000;
---comic-shadow: 4px 4px 0px #000000;
---comic-shadow-red: 4px 4px 0px #FF2438;
---safe-top: env(safe-area-inset-top, 12px);
---safe-bottom: env(safe-area-inset-bottom, 14px);
-}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
 * {
 box-sizing: border-box;
 -webkit-tap-highlight-color: transparent;
-user-select: none;
-}
-
-input, textarea, select {
-user-select: text;
--webkit-user-select: text;
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 body {
-margin: 0;
-background-color: var(--bg);
-background-image: radial-gradient(#24242c 1.25px, transparent 1.25px);
-background-size: 16px 16px;
-color: var(--text);
-font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-padding-top: calc(var(--safe-top) + 8px);
-padding-bottom: calc(var(--safe-bottom) + 86px);
-min-height: 100vh;
+background-color: #09090b;
+color: #fafafa;
 overflow-x: hidden;
+user-select: none;
 }
 
-.topbar {
-display: flex;
-align-items: center;
-justify-content: space-between;
-padding: 6px 16px 12px;
-position: sticky;
-top: 0;
-z-index: 40;
-background: linear-gradient(180deg, rgba(9,9,11,0.98) 75%, rgba(9,9,11,0));
+/* Tactile Click Animation */
+.btn-tactile {
+transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-tactile:active {
+transform: scale(0.95);
 }
 
-.brand {
-display: flex;
-align-items: center;
-gap: 10px;
-}
-
-.brand-badge {
-background: var(--red);
-color: #fff;
-font-family: 'Bangers', cursive;
-font-size: 24px;
-letter-spacing: 1.5px;
-padding: 4px 12px;
-border: 3px solid #000;
-border-radius: 10px;
-box-shadow: 3px 3px 0 #000;
-transform: rotate(-1.5deg);
-}
-
-.brand-tag {
-background: var(--yellow);
-color: #000;
-font-weight: 800;
-font-size: 10px;
-padding: 3px 7px;
-border: 2px solid #000;
-border-radius: 6px;
-text-transform: uppercase;
-letter-spacing: 0.5px;
-}
-
-.key-pill {
-display: flex;
-align-items: center;
-gap: 6px;
-background: var(--surface);
-border: 2.5px solid #000;
-box-shadow: 3px 3px 0 #000;
-color: var(--text);
-font-weight: 700;
-font-size: 12px;
-padding: 7px 11px;
-border-radius: 999px;
-cursor: pointer;
-}
-
-.key-pill:active {
-transform: translate(2px, 2px);
-box-shadow: 1px 1px 0 #000;
-}
-
-.status-dot {
-width: 9px;
-height: 9px;
-border-radius: 50%;
-background: var(--red);
-border: 1.5px solid #000;
-}
-
-.status-dot.ready {
-background: var(--green);
-box-shadow: 0 0 8px var(--green);
-}
-
-.container {
-max-width: 540px;
-margin: 0 auto;
-padding: 0 14px;
-}
-
-.view {
-display: none;
-animation: popIn 0.18s ease-out;
-}
-
-.view.active {
-display: block;
-}
-
-@keyframes popIn {
-from { opacity: 0; transform: translateY(6px); }
+/* Tab & Card Entrance Animations */
+@keyframes tabEnter {
+from { opacity: 0; transform: translateY(8px); }
 to { opacity: 1; transform: translateY(0); }
 }
-
-.card {
-background: var(--surface);
-border: 3px solid #000;
-border-radius: 16px;
-box-shadow: var(--comic-shadow);
-padding: 14px;
-margin-bottom: 14px;
+.tab-animate {
+animation: tabEnter 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.card-red {
-background: linear-gradient(135deg, #24090d 0%, #141418 100%);
-border-color: #000;
-box-shadow: 4px 4px 0 var(--red);
+@keyframes msgPop {
+from { opacity: 0; transform: translateY(10px) scale(0.98); }
+to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.msg-animate {
+animation: msgPop 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.section-title {
-font-family: 'Bangers', cursive;
-font-size: 22px;
-letter-spacing: 1px;
-color: #fff;
-margin: 0 0 10px;
-display: flex;
-align-items: center;
-justify-content: space-between;
+@keyframes cuePulse {
+0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); transform: scale(1.02); }
+70% { box-shadow: 0 0 0 16px rgba(239, 68, 68, 0); transform: scale(1); }
+100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); transform: scale(1); }
+}
+.cue-flash {
+animation: cuePulse 0.6s ease-out;
 }
 
-.section-title span.accent {
-color: var(--red);
-}
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #18181b; }
+::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 9999px; }
 
-.btn {
-display: inline-flex;
-align-items: center;
-justify-content: center;
-gap: 7px;
-font-family: 'Space Grotesk', sans-serif;
-font-weight: 800;
-font-size: 14px;
-padding: 11px 14px;
-border: 3px solid #000;
-border-radius: 12px;
-box-shadow: 3px 3px 0 #000;
-cursor: pointer;
-transition: transform 0.08s ease;
-color: #fff;
-background: var(--surface-2);
-}
-
-.btn:active {
-transform: translate(2px, 2px);
-box-shadow: 1px 1px 0 #000;
-}
-
-.btn-red {
-background: var(--red);
-color: #fff;
-}
-
-.btn-yellow {
-background: var(--yellow);
-color: #000;
-}
-
-.btn-green {
-background: var(--green);
-color: #000;
-}
-
-.btn-block {
-width: 100%;
-}
-
-.btn-sm {
-padding: 8px 10px;
-font-size: 12px;
-border-radius: 10px;
-border-width: 2.5px;
-box-shadow: 2px 2px 0 #000;
-}
-
-.btn.active-toggle {
-background: var(--red);
-color: #fff;
-border-color: #000;
-}
-
-.video-stage {
-position: relative;
-width: 100%;
-aspect-ratio: 16 / 10;
-background: #000;
-border: 3px solid #000;
-border-radius: 14px;
-box-shadow: 4px 4px 0 var(--red);
-overflow: hidden;
-margin-bottom: 12px;
-}
-
-.video-stage video {
-width: 100%;
-height: 100%;
-object-fit: contain;
-display: block;
-}
-
-.video-stage canvas {
-position: absolute;
-inset: 0;
-width: 100%;
-height: 100%;
-}
-
-#poseCanvas {
-pointer-events: none;
-z-index: 2;
-}
-
-#drawCanvas {
-z-index: 3;
-touch-action: none;
-}
-
-.video-placeholder {
-position: absolute;
-inset: 0;
-display: flex;
-flex-direction: column;
-align-items: center;
-justify-content: center;
-text-align: center;
-padding: 20px;
-background: repeating-linear-gradient(
--45deg,
-#111115,
-#111115 12px,
-#18181f 12px,
-#18181f 24px
-);
-z-index: 4;
-}
-
-.time-badge {
-position: absolute;
-top: 8px;
-left: 8px;
-background: rgba(0, 0, 0, 0.85);
-color: var(--yellow);
-border: 2px solid #000;
-font-weight: 800;
-font-size: 11px;
-padding: 3px 8px;
-border-radius: 8px;
-z-index: 5;
-pointer-events: none;
-}
-
-.skeleton-badge {
-position: absolute;
-top: 8px;
-right: 8px;
-background: var(--red);
-color: #fff;
-border: 2px solid #000;
-font-weight: 800;
-font-size: 10px;
-padding: 3px 8px;
-border-radius: 8px;
-z-index: 5;
-display: none;
-}
-
-.scrubber-wrap {
-margin-bottom: 10px;
-}
-
-input[type="range"] {
--webkit-appearance: none;
-width: 100%;
-height: 10px;
-background: var(--surface-2);
-border: 2px solid #000;
-border-radius: 999px;
-outline: none;
-}
-
-input[type="range"]::-webkit-slider-thumb {
--webkit-appearance: none;
-width: 22px;
-height: 22px;
-border-radius: 50%;
-background: var(--red);
-border: 3px solid #000;
-cursor: pointer;
-}
-
-.grid-4 {
-display: grid;
-grid-template-columns: repeat(4, 1fr);
-gap: 7px;
-margin-bottom: 8px;
-}
-
-.grid-2 {
-display: grid;
-grid-template-columns: repeat(2, 1fr);
-gap: 8px;
-}
-
-.tag-row {
-display: flex;
-flex-wrap: wrap;
-gap: 7px;
-margin-top: 8px;
-}
-
-.tag-chip {
-background: var(--surface-2);
-color: #fff;
-border: 2.5px solid #000;
-border-radius: 999px;
-padding: 7px 12px;
-font-size: 12px;
-font-weight: 700;
-cursor: pointer;
-box-shadow: 2px 2px 0 #000;
-}
-
-.tag-chip:active {
-background: var(--red);
-transform: translate(1px, 1px);
-}
-
-.score-header {
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 10px;
-margin-bottom: 12px;
-}
-
-.grade-box {
-background: var(--red);
-color: #fff;
-font-family: 'Bangers', cursive;
-font-size: 32px;
-line-height: 1;
-padding: 8px 14px;
-border: 3px solid #000;
-border-radius: 12px;
-box-shadow: 3px 3px 0 #000;
-}
-
-.conf-pill {
-display: inline-block;
-background: rgba(34, 197, 94, 0.18);
-color: var(--green);
-border: 2px solid var(--green);
-font-size: 11px;
-font-weight: 800;
-padding: 3px 8px;
-border-radius: 999px;
-margin-top: 4px;
-}
-
-.skill-row {
-background: var(--surface-2);
-border: 2.5px solid #000;
-border-radius: 12px;
-padding: 10px 12px;
-margin-bottom: 8px;
-}
-
-.skill-top {
-display: flex;
-justify-content: space-between;
-font-weight: 800;
-font-size: 14px;
-margin-bottom: 6px;
-}
-
-.skill-score {
-color: var(--yellow);
-}
-
-.bar-track {
-width: 100%;
-height: 10px;
-background: #09090B;
-border: 2px solid #000;
-border-radius: 999px;
-overflow: hidden;
-}
-
-.bar-fill {
-height: 100%;
-background: linear-gradient(90deg, var(--red), var(--yellow));
-border-radius: 999px;
-transition: width 0.5s ease;
-}
-
-.obs-item {
-display: flex;
-gap: 10px;
-align-items: flex-start;
-background: var(--surface-2);
-border: 2.5px solid #000;
-border-radius: 12px;
-padding: 10px;
-margin-bottom: 8px;
-}
-
-.obs-time {
-background: var(--red);
-color: #fff;
-font-weight: 800;
-font-size: 12px;
-padding: 4px 8px;
-border: 2px solid #000;
-border-radius: 8px;
-white-space: nowrap;
-cursor: pointer;
-box-shadow: 2px 2px 0 #000;
-}
-
-.drill-box {
-background: #1a1505;
-border: 2.5px solid var(--yellow);
-border-radius: 12px;
-padding: 11px;
-margin-top: 10px;
-}
-
-.timer-arena {
-text-align: center;
-padding: 18px 12px;
-background: radial-gradient(circle at center, #2b090e 0%, #111115 75%);
-border: 3px solid #000;
-border-radius: 18px;
-box-shadow: 5px 5px 0 var(--red);
-margin-bottom: 14px;
-}
-
-.round-pill {
-display: inline-block;
-background: var(--yellow);
-color: #000;
-font-weight: 800;
-font-size: 12px;
-padding: 4px 12px;
-border: 2px solid #000;
-border-radius: 999px;
-margin-bottom: 8px;
-}
-
-.clock-display {
-font-family: 'Bangers', cursive;
-font-size: 68px;
-line-height: 1;
-letter-spacing: 3px;
-color: #fff;
-text-shadow: 4px 4px 0 #000, -1px -1px 0 var(--red);
-margin: 4px 0;
-}
-
-.move-callout {
-background: var(--red);
-color: #fff;
-font-family: 'Bangers', cursive;
-font-size: 28px;
-letter-spacing: 1px;
-padding: 10px 14px;
-border: 3px solid #000;
-border-radius: 14px;
-box-shadow: 4px 4px 0 #000;
-margin: 12px 0 6px;
-transform: rotate(-0.8deg);
-}
-
-.move-cue-sub {
-color: var(--yellow);
-font-weight: 700;
-font-size: 13px;
-margin-bottom: 14px;
-}
-
-.seg-control {
-display: grid;
-grid-template-columns: 1fr 1fr;
-background: #09090B;
-border: 2.5px solid #000;
-border-radius: 12px;
-padding: 3px;
-gap: 4px;
-}
-
-.seg-btn {
-background: transparent;
-border: none;
-color: var(--muted);
-font-weight: 800;
-font-size: 13px;
-padding: 8px;
-border-radius: 9px;
-cursor: pointer;
-}
-
-.seg-btn.active {
-background: var(--red);
-color: #fff;
-border: 2px solid #000;
-}
-
-.bottom-nav {
-position: fixed;
-bottom: 0;
-left: 0;
-right: 0;
-background: #0D0D10;
-border-top: 3px solid #000;
-padding: 8px 10px calc(var(--safe-bottom) + 6px);
-display: grid;
-grid-template-columns: repeat(4, 1fr);
-gap: 6px;
-z-index: 50;
-}
-
-.nav-btn {
-background: transparent;
-border: 2px solid transparent;
-border-radius: 12px;
-color: var(--muted);
-display: flex;
-flex-direction: column;
-align-items: center;
-justify-content: center;
-gap: 3px;
-padding: 6px 4px;
-font-family: 'Space Grotesk', sans-serif;
-font-weight: 800;
-font-size: 11px;
-cursor: pointer;
-}
-
-.nav-btn .ico {
-font-size: 19px;
-line-height: 1;
-}
-
-.nav-btn.active {
-background: var(--red);
-color: #fff;
-border-color: #000;
-box-shadow: 2px 2px 0 #000;
-}
-
-.modal-backdrop {
-position: fixed;
-inset: 0;
-background: rgba(0, 0, 0, 0.85);
-display: none;
-align-items: center;
-justify-content: center;
-padding: 16px;
-z-index: 100;
-}
-
-.modal-backdrop.open {
-display: flex;
-}
-
-.modal-card {
-width: 100%;
-max-width: 440px;
-background: var(--surface);
-border: 3px solid #000;
-border-radius: 18px;
-box-shadow: 6px 6px 0 var(--red);
-padding: 18px;
-}
-
-.text-input, .select-input {
-width: 100%;
-background: #09090B;
-color: #fff;
-border: 3px solid #000;
-border-radius: 12px;
-padding: 12px;
-font-family: 'Space Grotesk', sans-serif;
-font-size: 14px;
-font-weight: 700;
-outline: none;
-margin-bottom: 10px;
-}
-
-.text-input:focus {
-border-color: var(--red);
-}
-
-.log-entry {
-display: flex;
-align-items: center;
-justify-content: space-between;
-background: var(--surface-2);
-border: 2.5px solid #000;
-border-radius: 12px;
-padding: 10px 12px;
-margin-bottom: 8px;
-}
-
-.spinner {
-width: 18px;
-height: 18px;
-border: 3px solid rgba(255,255,255,0.3);
-border-top-color: #fff;
-border-radius: 50%;
-animation: spin 0.7s linear infinite;
-display: inline-block;
-}
-
-@keyframes spin {
-to { transform: rotate(360deg); }
-}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col pb-24">
 
-<header class="topbar">
-<div class="brand">
-<div class="brand-badge">WRESTLEFLOW</div>
-<span class="brand-tag">V2.1 PRO</span>
+<!-- TOP HEADER -->
+<header class="sticky top-0 z-40 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/80 px-4 py-3 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse"></div>
+<span class="font-black tracking-tight text-base text-white">WRESTLE<span class="text-red-500">FLOW</span></span>
+<span class="text-[10px] font-bold uppercase tracking-wider bg-red-600/20 text-red-400 border border-red-500/30 px-1.5 py-0.5 rounded">V3.0</span>
 </div>
-<button class="key-pill" onclick="openApiModal()">
-<span class="status-dot" id="apiStatusDot"></span>
-<span id="apiStatusLabel">Set API Key</span>
+<div class="flex items-center gap-2">
+<button onclick="openMemoryModal()" class="btn-tactile text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700/80 px-2.5 py-1.5 rounded-lg flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+Memory
 </button>
+<button id="apiKeyBtn" onclick="openApiModal()" class="btn-tactile text-xs font-semibold bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700/80 px-2.5 py-1.5 rounded-lg">
+API Key
+</button>
+</div>
 </header>
 
-<main class="container">
+<!-- MAIN CONTENT -->
+<main class="flex-1 max-w-2xl w-full mx-auto px-3.5 pt-3.5">
 
-<!-- ==================== 1. FILM ROOM ==================== -->
-<section id="view-film" class="view active">
-<div class="video-stage" id="videoStage">
-<div class="time-badge" id="timeDisplay">0:00.0 / 0:00.0</div>
-<div class="skeleton-badge" id="skeletonBadge">POSE AI ON</div>
-<video id="filmVideo" playsinline webkit-playsinline preload="metadata"></video>
-<canvas id="poseCanvas"></canvas>
-<canvas id="drawCanvas"></canvas>
+<!-- ==================== TAB 1: FILM ROOM (MULTI-CLIP) ==================== -->
+<section id="tab-film" class="tab-view tab-animate space-y-3.5">
 
-<div class="video-placeholder" id="videoPlaceholder">
-<div style="font-size:38px; margin-bottom:8px;">🤼‍♂️</div>
-<div style="font-family:'Bangers',cursive; font-size:24px; letter-spacing:1px; margin-bottom:6px;">DROP YOUR MATCH OR DRILL CLIP</div>
-<div style="font-size:12px; color:var(--muted); margin-bottom:14px;">Slow-mo scrub, telestrator lines, pose skeleton &amp; full AI breakdown</div>
-<button class="btn btn-red" onclick="document.getElementById('videoFileInput').click()">📁 Upload Video Clip</button>
+<!-- Multi-Clip Queue Bar -->
+<div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-2.5">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Match Clip Queue (<span id="clipCount">0</span>)</span>
+<label class="btn-tactile cursor-pointer bg-red-600 hover:bg-red-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm shadow-red-950">
++ Add Clips
+<input id="filmFileInput" type="file" accept="video/*" multiple class="hidden" onchange="handleFilmFiles(event)" />
+</label>
+</div>
+<div id="clipQueueBar" class="flex gap-2 overflow-x-auto no-scrollbar py-0.5">
+<div class="text-xs text-zinc-500 py-2 px-1">Load 1 or more clips (Period 1, 2, 3) to scrub, draw & analyze.</div>
 </div>
 </div>
 
-<input type="file" id="videoFileInput" accept="video/*" style="display:none" />
+<!-- Video + Telestrator Stage -->
+<div class="relative bg-black border border-zinc-800 rounded-2xl overflow-hidden aspect-video flex items-center justify-center shadow-lg">
+<video id="filmVideo" class="w-full h-full object-contain hidden" playsinline webkit-playsinline></video>
+<canvas id="drawCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
 
-<div class="scrubber-wrap">
-<input type="range" id="videoScrubber" min="0" max="100" step="0.01" value="0" />
-</div>
-
-<div class="grid-4">
-<button class="btn btn-red btn-sm" id="playPauseBtn" onclick="togglePlay()">▶ Play</button>
-<button class="btn btn-sm speed-btn" data-speed="0.25" onclick="setSpeed(0.25)">0.25x</button>
-<button class="btn btn-sm speed-btn" data-speed="0.5" onclick="setSpeed(0.5)">0.5x</button>
-<button class="btn btn-sm speed-btn active-toggle" data-speed="1" onclick="setSpeed(1)">1x</button>
+<div id="filmEmptyState" class="text-center p-6">
+<div class="w-12 h-12 rounded-2xl bg-zinc-900 border border-zinc-800 flex items-center justify-center mx-auto mb-2.5 text-red-500 font-black text-lg">WF</div>
+<p class="text-sm font-bold text-zinc-200">No Active Clip Selected</p>
+<p class="text-xs text-zinc-500 mt-1">Tap <span class="text-red-400 font-semibold">+ Add Clips</span> above to load match or drill footage.</p>
 </div>
 
-<div class="grid-4">
-<button class="btn btn-sm" onclick="stepFrame(-1)">⏮ -1 Fr</button>
-<button class="btn btn-sm" onclick="stepFrame(1)">+1 Fr ⏭</button>
-<button class="btn btn-sm" id="skeletonToggleBtn" onclick="toggleSkeleton()">🦴 Pose</button>
-<button class="btn btn-sm" onclick="clearDrawing()">🧹 Clear</button>
+<!-- Live Time Badge -->
+<div id="videoTimeBadge" class="hidden absolute top-2.5 left-2.5 bg-black/75 backdrop-blur-md border border-zinc-700/70 text-[11px] font-mono text-zinc-200 px-2 py-0.5 rounded-md">
+00:00.0
+</div>
 </div>
 
-<div class="grid-2" style="margin-bottom:12px;">
-<button class="btn btn-sm" onclick="document.getElementById('videoFileInput').click()">📂 Swap Clip</button>
-<button class="btn btn-yellow btn-sm" onclick="switchTab('coach')">🧠 Send to AI Coach</button>
+<!-- Playback & Telestrator Controls -->
+<div class="grid grid-cols-4 gap-2">
+<button onclick="togglePlay()" class="btn-tactile bg-red-600 hover:bg-red-500 text-white font-bold text-xs py-2.5 rounded-xl">Play / Pause</button>
+<button onclick="setSpeed(0.25)" id="spd-025" class="btn-tactile bg-zinc-900 border border-zinc-800 text-zinc-300 font-semibold text-xs py-2.5 rounded-xl">0.25x</button>
+<button onclick="setSpeed(0.5)" id="spd-05" class="btn-tactile bg-zinc-900 border border-zinc-800 text-zinc-300 font-semibold text-xs py-2.5 rounded-xl">0.5x</button>
+<button onclick="setSpeed(1)" id="spd-1" class="btn-tactile bg-zinc-800 border border-red-500/50 text-white font-semibold text-xs py-2.5 rounded-xl">1.0x</button>
+
+<button onclick="stepFrame(-1)" class="btn-tactile bg-zinc-900 border border-zinc-800 text-zinc-200 font-semibold text-xs py-2.5 rounded-xl">-1 Frame</button>
+<button onclick="stepFrame(1)" class="btn-tactile bg-zinc-900 border border-zinc-800 text-zinc-200 font-semibold text-xs py-2.5 rounded-xl">+1 Frame</button>
+<button onclick="toggleDrawMode()" id="drawToggleBtn" class="btn-tactile bg-zinc-900 border border-zinc-800 text-zinc-200 font-semibold text-xs py-2.5 rounded-xl">Draw: OFF</button>
+<button onclick="clearCanvas()" class="btn-tactile bg-zinc-900 border border-zinc-800 text-zinc-400 font-semibold text-xs py-2.5 rounded-xl">Clear Ink</button>
 </div>
 
-<div class="card">
-<div class="section-title">
-<span>QUICK <span class="accent">MISTAKE TAGS</span></span>
-<span style="font-family:'Space Grotesk'; font-size:11px; color:var(--muted);">Pins to timestamp</span>
+<!-- Quick Timestamp Tags -->
+<div class="bg-zinc-900/90 border border-zinc-800 rounded-xl p-3 space-y-2.5">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Quick Tag Moment</span>
+<span class="text-[11px] text-zinc-500">Logs to clip & AI memory</span>
 </div>
-<div class="tag-row">
-<button class="tag-chip" onclick="logMistake('High Hips')">⬆️ High Hips</button>
-<button class="tag-chip" onclick="logMistake('Reached Back')">🖐️ Reached Back</button>
-<button class="tag-chip" onclick="logMistake('Bad Stance / Square')">🦵 Bad Stance</button>
-<button class="tag-chip" onclick="logMistake('Late / Missed Sprawl')">🛡️ Missed Sprawl</button>
-<button class="tag-chip" onclick="logMistake('Lost Inside Tie')">💪 Lost Inside Tie</button>
-<button class="tag-chip" onclick="logMistake('Good Shot / Finish')">🔥 Clean Finish</button>
+<div class="flex flex-wrap gap-1.5">
+<button onclick="addTag('High Hips', 'mistake')" class="btn-tactile text-xs font-semibold bg-red-950/60 hover:bg-red-900/60 text-red-300 border border-red-800/60 px-2.5 py-1.5 rounded-lg">High Hips</button>
+<button onclick="addTag('Missed Sprawl', 'mistake')" class="btn-tactile text-xs font-semibold bg-red-950/60 hover:bg-red-900/60 text-red-300 border border-red-800/60 px-2.5 py-1.5 rounded-lg">Missed Sprawl</button>
+<button onclick="addTag('Reached Back', 'mistake')" class="btn-tactile text-xs font-semibold bg-red-950/60 hover:bg-red-900/60 text-red-300 border border-red-800/60 px-2.5 py-1.5 rounded-lg">Reached Back</button>
+<button onclick="addTag('Clean Shot Entry', 'strength')" class="btn-tactile text-xs font-semibold bg-emerald-950/60 hover:bg-emerald-900/60 text-emerald-300 border border-emerald-800/60 px-2.5 py-1.5 rounded-lg">+ Clean Shot</button>
+<button onclick="addTag('Strong Snap/Tie', 'strength')" class="btn-tactile text-xs font-semibold bg-emerald-950/60 hover:bg-emerald-900/60 text-emerald-300 border border-emerald-800/60 px-2.5 py-1.5 rounded-lg">+ Snap/Tie</button>
 </div>
+<div id="clipTagsList" class="space-y-1.5 pt-1"></div>
+</div>
+
+<!-- Analyze Active Clip with AI Coach -->
+<button onclick="analyzeCurrentClip()" id="analyzeFilmBtn" class="btn-tactile w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-lg shadow-red-950/50 flex items-center justify-center gap-2">
+<span>AI Breakdown & Update My Memory</span>
+</button>
+
+<div id="filmAiOutput" class="hidden bg-zinc-900 border border-zinc-800 rounded-xl p-3.5 text-sm text-zinc-200 leading-relaxed whitespace-pre-wrap"></div>
+</section>
+
+<!-- ==================== TAB 2: OPPONENT SCOUTING LAB ==================== -->
+<section id="tab-scout" class="tab-view hidden tab-animate space-y-3.5">
+<div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 space-y-3">
+<div>
+<h2 class="text-base font-black text-white">Opponent Scouting Lab</h2>
+<p class="text-xs text-zinc-400 mt-0.5">Upload an opponent's match clip to uncover their habits and build a custom counter game plan using your strengths.</p>
+</div>
+
+<div class="grid grid-cols-2 gap-2">
+<input id="oppName" type="text" placeholder="Opponent Name / School" class="bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-red-500" />
+<input id="oppNotes" type="text" placeholder="Stance / Weight / Notes" class="bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-red-500" />
+</div>
+
+<label class="btn-tactile block cursor-pointer border-2 border-dashed border-zinc-700 hover:border-red-500/70 bg-zinc-950/60 rounded-xl p-4 text-center">
+<div class="text-xs font-bold text-zinc-200" id="oppFileLabel">Tap to Upload Opponent Match Clip(s)</div>
+<div class="text-[11px] text-zinc-500 mt-1">Supports MP4 / MOV clips (keep under ~20MB per clip for fast mobile upload)</div>
+<input id="oppFileInput" type="file" accept="video/*,image/*" multiple class="hidden" onchange="handleOppFiles(event)" />
+</label>
+
+<button onclick="runOpponentScout()" id="scoutRunBtn" class="btn-tactile w-full bg-red-600 hover:bg-red-500 text-white font-extrabold text-sm py-3 rounded-xl shadow-md shadow-red-950/40">
+Analyze Tendencies & Build Counter Plan
+</button>
+</div>
+
+<div id="scoutResultCard" class="hidden bg-zinc-900 border border-zinc-800 rounded-2xl p-4 space-y-2.5 msg-animate">
+<div class="flex items-center justify-between border-b border-zinc-800 pb-2">
+<span class="text-xs font-black uppercase tracking-wider text-red-400">Scouting Report & Counter Strategy</span>
+<button onclick="sendScoutToChat()" class="btn-tactile text-[11px] font-bold bg-zinc-800 hover:bg-zinc-700 text-white px-2.5 py-1 rounded-lg">Discuss in Coach Chat →</button>
+</div>
+<div id="scoutOutputText" class="text-sm text-zinc-200 leading-relaxed whitespace-pre-wrap"></div>
+</div>
+
+<!-- Saved Scouting History -->
+<div class="space-y-2">
+<span class="text-xs font-bold uppercase tracking-wider text-zinc-500 px-1">Saved Opponent Reports</span>
+<div id="savedScoutsList" class="space-y-2"></div>
 </div>
 </section>
 
-<!-- ==================== 2. AI COACH ==================== -->
-<section id="view-coach" class="view">
-<div class="card card-red">
-<div class="section-title">
-<span>AI FILM <span class="accent">BREAKDOWN</span></span>
-<span style="font-family:'Space Grotesk'; font-size:11px; color:var(--yellow);">GEMINI 3.5</span>
-</div>
-<p style="font-size:13px; color:var(--muted); margin:0 0 12px;">
-Upload a match or practice clip (or use the clip loaded in Film Room). Gemini studies the sequence, grades your positioning, and pinpoints exact timestamps to fix.
-</p>
+<!-- ==================== TAB 3: AI COACH CHAT (WITH MEDIA & MEMORY) ==================== -->
+<section id="tab-coach" class="tab-view hidden tab-animate flex flex-col h-[calc(100vh-145px)]">
 
-<div class="grid-2" style="margin-bottom:10px;">
-<select id="styleSelect" class="select-input" style="margin:0;">
-<option value="Folkstyle">Folkstyle Rules</option>
-<option value="Freestyle">Freestyle Rules</option>
-<option value="Greco-Roman">Greco-Roman</option>
-</select>
-<select id="focusSelect" class="select-input" style="margin:0;">
-<option value="Full Match / All Positions">All Positions</option>
-<option value="Neutral Takedowns & Hand Fighting">Neutral &amp; Shots</option>
-<option value="Sprawl & Takedown Defense">Takedown Defense</option>
-<option value="Top Rides & Turns">Top Control</option>
-<option value="Bottom Escapes & Stand-Ups">Bottom Escapes</option>
-</select>
+<!-- Quick Game Plan Prompts -->
+<div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2.5 shrink-0">
+<button onclick="quickPrompt('Build me a 3-period match game plan based on my strengths and mistakes in memory.')" class="btn-tactile shrink-0 text-xs font-semibold bg-zinc-900 border border-zinc-800 text-zinc-200 px-3 py-1.5 rounded-full">3-Period Game Plan</button>
+<button onclick="quickPrompt('What are my top 2 bad habits right now and give me a 10-minute solo drill to fix them.')" class="btn-tactile shrink-0 text-xs font-semibold bg-zinc-900 border border-zinc-800 text-zinc-200 px-3 py-1.5 rounded-full">Fix My Mistakes</button>
+<button onclick="quickPrompt('Give me a 2-move chain wrestling sequence starting from a collar tie or snap-down.')" class="btn-tactile shrink-0 text-xs font-semibold bg-zinc-900 border border-zinc-800 text-zinc-200 px-3 py-1.5 rounded-full">Chain Wrestling Setup</button>
 </div>
 
-<input type="text" id="coachNotesInput" class="text-input" placeholder="Optional: e.g. 'I'm in the red singlet, check my double leg'" />
+<!-- Messages Feed -->
+<div id="chatMessages" class="flex-1 overflow-y-auto space-y-3 pr-1 pb-3"></div>
 
-<div class="grid-2">
-<button class="btn" onclick="document.getElementById('videoFileInput').click()">📁 Pick Video</button>
-<button class="btn btn-red" id="analyzeBtn" onclick="runAiVideoAnalysis()">⚡ Analyze Clip</button>
+<!-- Pending Attachment Preview -->
+<div id="chatAttachmentPreview" class="hidden bg-zinc-900 border border-zinc-700 rounded-xl p-2 mb-2 flex items-center justify-between">
+<div class="flex items-center gap-2 overflow-hidden">
+<span class="text-[10px] font-bold uppercase bg-red-600 text-white px-1.5 py-0.5 rounded" id="chatAttachType">MEDIA</span>
+<span class="text-xs text-zinc-200 truncate" id="chatAttachName">clip.mp4</span>
 </div>
-<div id="coachStatusMsg" style="font-size:12px; color:var(--yellow); font-weight:700; margin-top:10px; display:none;"></div>
-</div>
-
-<div id="aiResultContainer" style="display:none;">
-<div class="card">
-<div class="score-header">
-<div>
-<div style="font-weight:800; font-size:16px;" id="aiHeadline">Solid mat awareness with room to tighten stance</div>
-<div class="conf-pill" id="aiConfidence">AI Confidence: 95.2%</div>
-</div>
-<div class="grade-box" id="aiOverallScore">7.8</div>
+<button onclick="clearChatAttachment()" class="text-xs text-zinc-400 hover:text-white px-2 font-bold">✕</button>
 </div>
 
-<div class="section-title" style="font-size:19px;"><span>SKILL <span class="accent">SCORECARD</span></span></div>
-
-<div class="skill-row">
-<div class="skill-top"><span>⚔️ Neutral</span><span class="skill-score" id="scoreNeutral">7.5/10</span></div>
-<div class="bar-track"><div class="bar-fill" id="barNeutral" style="width:75%"></div></div>
-</div>
-<div class="skill-row">
-<div class="skill-top"><span>🛡️ Defense</span><span class="skill-score" id="scoreDefense">6.8/10</span></div>
-<div class="bar-track"><div class="bar-fill" id="barDefense" style="width:68%"></div></div>
-</div>
-<div class="skill-row">
-<div class="skill-top"><span>⬆️ Top</span><span class="skill-score" id="scoreTop">8.0/10</span></div>
-<div class="bar-track"><div class="bar-fill" id="barTop" style="width:80%"></div></div>
-</div>
-<div class="skill-row">
-<div class="skill-top"><span>🧠 Tactical</span><span class="skill-score" id="scoreTactical">7.6/10</span></div>
-<div class="bar-track"><div class="bar-fill" id="barTactical" style="width:76%"></div></div>
-</div>
-</div>
-
-<div class="card">
-<div class="section-title" style="font-size:19px;"><span>KEY <span class="accent">OBSERVATIONS</span></span></div>
-<div style="font-size:11px; color:var(--muted); margin:-6px 0 10px;">Tap any red timestamp to jump straight to that moment in Film Room</div>
-<div id="observationsList"></div>
-
-<div class="drill-box">
-<div style="font-weight:800; font-size:13px; color:var(--yellow); margin-bottom:4px;">🔥 RECOMMENDED DRILL &amp; FIX</div>
-<div id="recommendedDrillText" style="font-size:13px; line-height:1.45;"></div>
-</div>
-</div>
+<!-- Chat Input Bar -->
+<div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-2 flex items-end gap-2 shrink-0">
+<label class="btn-tactile cursor-pointer bg-zinc-800 hover:bg-zinc-700 text-zinc-200 p-2.5 rounded-xl shrink-0" title="Attach Video or Image">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
+<input id="chatMediaInput" type="file" accept="video/*,image/*" class="hidden" onchange="handleChatMedia(event)" />
+</label>
+<textarea id="chatInput" rows="1" placeholder="Ask coach, send a clip, or ask for a game plan..." class="flex-1 bg-transparent text-sm text-white placeholder-zinc-500 focus:outline-none resize-none py-2 max-h-28" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendChatMessage();}"></textarea>
+<button onclick="sendChatMessage()" id="chatSendBtn" class="btn-tactile bg-red-600 hover:bg-red-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl shrink-0">
+Send
+</button>
 </div>
 </section>
 
-<!-- ==================== 3. SHADOW WRESTLING ==================== -->
-<section id="view-shadow" class="view">
-<div class="timer-arena">
-<div class="round-pill" id="shadowRoundLabel">FOLKSTYLE • ROUND 1 OF 3</div>
-<div class="clock-display" id="shadowClock">2:00</div>
-<div class="move-callout" id="shadowMoveName">READY ON THE WHISTLE</div>
-<div class="move-cue-sub" id="shadowMoveCue">Stance, motion, fake &amp; level change</div>
+<!-- ==================== TAB 4: FUNDAMENTALS SHADOW WRESTLING ==================== -->
+<section id="tab-shadow" class="tab-view hidden tab-animate space-y-4">
 
-<div class="grid-2">
-<button class="btn btn-red" id="shadowStartBtn" onclick="toggleShadowTimer()">▶ Start Session</button>
-<button class="btn" onclick="resetShadowTimer()">↺ Reset</button>
+<!-- Drill Focus Selector -->
+<div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-3.5 space-y-2.5">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Solo Fundamentals Focus</span>
+<span class="text-[11px] text-red-400 font-semibold" id="paceLabel">Pace: Every 4s</span>
 </div>
+<div class="grid grid-cols-3 gap-1.5">
+<button onclick="setShadowFocus('all')" id="focus-all" class="btn-tactile text-xs font-bold py-2 rounded-xl bg-red-600 text-white">All Basics</button>
+<button onclick="setShadowFocus('defense')" id="focus-defense" class="btn-tactile text-xs font-bold py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-zinc-300">Sprawl & Block</button>
+<button onclick="setShadowFocus('offense')" id="focus-offense" class="btn-tactile text-xs font-bold py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-zinc-300">Shots & Reshots</button>
 </div>
 
-<div class="card">
-<div class="section-title" style="font-size:19px;"><span>DRILL <span class="accent">SETTINGS</span></span></div>
-
-<div class="grid-2" style="margin-bottom:10px;">
-<div>
-<label style="font-size:11px; font-weight:800; color:var(--muted); display:block; margin-bottom:4px;">ROUNDS</label>
-<select id="shadowRoundsSelect" class="select-input" style="margin:0;" onchange="resetShadowTimer()">
-<option value="2">2 Rounds</option>
-<option value="3" selected>3 Rounds</option>
-<option value="5">5 Rounds</option>
-</select>
+<!-- Pace Slider -->
+<div class="pt-1">
+<input type="range" id="paceSlider" min="2" max="7" value="4" oninput="updatePace(this.value)" class="w-full accent-red-600" />
+<div class="flex justify-between text-[10px] text-zinc-500 font-semibold">
+<span>Fast Scramble (2s)</span>
+<span>Match Pace (4s)</span>
+<span>Form Reps (7s)</span>
 </div>
-<div>
-<label style="font-size:11px; font-weight:800; color:var(--muted); display:block; margin-bottom:4px;">ROUND LENGTH</label>
-<select id="shadowDurationSelect" class="select-input" style="margin:0;" onchange="resetShadowTimer()">
-<option value="60">1:00 (Sprint)</option>
-<option value="120" selected>2:00 (HS Period)</option>
-<option value="180">3:00 (College)</option>
-</select>
 </div>
 </div>
 
-<div style="display:flex; align-items:center; justify-content:space-between; margin:12px 0 8px;">
-<span style="font-weight:800; font-size:14px;">🔊 Voice Coaching Callouts</span>
-<button class="btn btn-sm btn-green" id="voiceToggleBtn" onclick="toggleVoiceCues()">ON</button>
+<!-- Active Cue Display -->
+<div id="shadowCard" class="bg-zinc-900 border-2 border-zinc-800 rounded-3xl p-6 text-center space-y-3 shadow-xl">
+<div class="text-xs font-bold uppercase tracking-widest text-zinc-500" id="shadowRoundText">2:00 Period • Ready</div>
+<div class="text-5xl font-black font-mono tracking-tight text-white" id="shadowTimerDisplay">02:00</div>
+<div class="py-4 px-3 bg-zinc-950 border border-zinc-800/90 rounded-2xl">
+<div class="text-[11px] font-bold uppercase tracking-wider text-red-400 mb-1" id="shadowCategoryTag">FUNDAMENTAL CUE</div>
+<div class="text-2xl sm:text-3xl font-black text-white tracking-tight" id="shadowMoveDisplay">STANCE & MOTION</div>
+<div class="text-xs text-zinc-400 mt-1" id="shadowFormTip">Elbows in, head up, hips low, circle & fake.</div>
+</div>
+<div class="flex justify-center gap-4 text-xs text-zinc-400 font-semibold">
+<span>Reps Called: <strong class="text-white" id="repCounter">0</strong></span>
+</div>
 </div>
 
-<label style="font-size:11px; font-weight:800; color:var(--muted); display:block; margin-bottom:4px;">CUE TIMING MODE</label>
-<div class="seg-control" style="margin-bottom:10px;">
-<button class="seg-btn" id="modeFixedBtn" onclick="setCueMode('fixed')">Fixed (Every 8s)</button>
-<button class="seg-btn active" id="modeRandomBtn" onclick="setCueMode('random')">Random (5–11s)</button>
+<!-- Start / Reset Controls -->
+<div class="grid grid-cols-2 gap-2.5">
+<button onclick="toggleShadowTimer()" id="shadowStartBtn" class="btn-tactile bg-red-600 hover:bg-red-500 text-white font-black text-sm py-3.5 rounded-xl shadow-lg shadow-red-950/40">
+Start Round
+</button>
+<button onclick="resetShadowTimer()" class="btn-tactile bg-zinc-900 border border-zinc-800 text-zinc-200 font-bold text-sm py-3.5 rounded-xl">
+Reset
+</button>
 </div>
 
-<button class="btn btn-yellow btn-block btn-sm" onclick="triggerNextMove(true)">⚡ Call Next Move Now</button>
-</div>
-</section>
-
-<!-- ==================== 4. ANALYSIS LOG ==================== -->
-<section id="view-log" class="view">
-<div class="card">
-<div class="section-title">
-<span>FILM <span class="accent">NOTEBOOK</span></span>
-<button class="btn btn-sm" onclick="clearLogs()">Clear All</button>
-</div>
-<div id="logListContainer">
-<div style="font-size:13px; color:var(--muted); text-align:center; padding:18px 0;">
-No tagged moments yet. Pause a clip in Film Room and tap a mistake chip to log it here.
-</div>
-</div>
+<!-- Move Pool Preview -->
+<div class="bg-zinc-900/70 border border-zinc-800/80 rounded-xl p-3">
+<div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-2">Active Drill Pool</div>
+<div id="activeMovePills" class="flex flex-wrap gap-1.5"></div>
 </div>
 </section>
 
 </main>
 
-<nav class="bottom-nav">
-<button class="nav-btn active" id="nav-film" onclick="switchTab('film')">
-<span class="ico">🎬</span>
-<span>Film Room</span>
+<!-- BOTTOM NAVIGATION BAR -->
+<nav class="fixed bottom-0 inset-x-0 z-40 bg-zinc-950/95 backdrop-blur-md border-t border-zinc-800/90 px-2 py-2">
+<div class="max-w-2xl mx-auto grid grid-cols-4 gap-1">
+<button onclick="switchTab('film')" id="nav-film" class="btn-tactile flex flex-col items-center justify-center py-1.5 rounded-xl bg-red-600/15 text-red-400">
+<span class="text-xs font-extrabold">Film Room</span>
 </button>
-<button class="nav-btn" id="nav-coach" onclick="switchTab('coach')">
-<span class="ico">🧠</span>
-<span>AI Coach</span>
+<button onclick="switchTab('scout')" id="nav-scout" class="btn-tactile flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 hover:text-zinc-200">
+<span class="text-xs font-extrabold">Scout</span>
 </button>
-<button class="nav-btn" id="nav-shadow" onclick="switchTab('shadow')">
-<span class="ico">⏱️</span>
-<span>Shadow</span>
+<button onclick="switchTab('coach')" id="nav-coach" class="btn-tactile flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 hover:text-zinc-200">
+<span class="text-xs font-extrabold">AI Coach</span>
 </button>
-<button class="nav-btn" id="nav-log" onclick="switchTab('log')">
-<span class="ico">📊</span>
-<span>Log</span>
+<button onclick="switchTab('shadow')" id="nav-shadow" class="btn-tactile flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 hover:text-zinc-200">
+<span class="text-xs font-extrabold">Shadow</span>
 </button>
+</div>
 </nav>
 
-<div class="modal-backdrop" id="apiModal">
-<div class="modal-card">
-<div class="section-title">
-<span>GEMINI <span class="accent">API KEY</span></span>
-<button class="btn btn-sm" onclick="closeApiModal()">✕</button>
+<!-- API KEY MODAL -->
+<div id="apiModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+<div class="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-md w-full p-5 space-y-4 msg-animate">
+<div class="flex items-center justify-between">
+<h3 class="text-base font-black text-white">Gemini API Key</h3>
+<button onclick="closeApiModal()" class="text-zinc-400 hover:text-white font-bold">✕</button>
 </div>
-<p style="font-size:12px; color:var(--muted); margin:0 0 10px;">
-Paste your Google AI Studio key (starts with <strong>AQ...</strong> or <strong>AIza...</strong>). Stored locally on your iPhone only.
+<p class="text-xs text-zinc-400 leading-relaxed">
+Your key is stored privately in your browser's <code class="text-zinc-200">localStorage</code> and never sent anywhere except Google's Gemini API.
 </p>
-
-<input type="text" id="apiKeyInput" class="text-input" placeholder="AQ... or AIza..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
-
-<div class="grid-2" style="margin-bottom:10px;">
-<button class="btn btn-yellow btn-sm" onclick="pasteFromClipboard()">📋 Paste Key</button>
-<button class="btn btn-sm" onclick="clearApiKey()">🗑️ Clear</button>
+<input id="apiKeyInput" type="password" placeholder="Paste your Google AI Studio key (AIza...)" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-red-500" />
+<div class="flex gap-2">
+<a href="https://aistudio.google.com/apikey" target="_blank" class="btn-tactile flex-1 text-center bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold text-xs py-2.5 rounded-xl">Get Free Key ↗</a>
+<button onclick="saveApiKey()" class="btn-tactile flex-1 bg-red-600 hover:bg-red-500 text-white font-bold text-xs py-2.5 rounded-xl">Save Key</button>
 </div>
-
-<div class="grid-2">
-<button class="btn" id="testApiBtn" onclick="testApiKey()">🔌 Test Key</button>
-<button class="btn btn-red" onclick="saveApiKey()">💾 Save Key</button>
-</div>
-
-<div id="apiTestFeedback" style="font-size:12px; font-weight:800; margin-top:10px; min-height:18px;"></div>
 </div>
 </div>
 
-<script type="module">
-import { FilesetResolver, PoseLandmarker } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
-
-let poseLandmarker = null;
-let skeletonEnabled = false;
-let lastVideoTime = -1;
-
-window.toggleSkeleton = async function() {
-const btn = document.getElementById('skeletonToggleBtn');
-const badge = document.getElementById('skeletonBadge');
-skeletonEnabled = !skeletonEnabled;
-
-if (!skeletonEnabled) {
-btn.classList.remove('active-toggle');
-badge.style.display = 'none';
-const pCanvas = document.getElementById('poseCanvas');
-pCanvas.getContext('2d').clearRect(0, 0, pCanvas.width, pCanvas.height);
-return;
-}
-
-btn.classList.add('active-toggle');
-badge.style.display = 'block';
-badge.textContent = 'LOADING AI...';
-
-try {
-if (!poseLandmarker) {
-const vision = await FilesetResolver.forVisionTasks(
-"https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
-);
-poseLandmarker = await PoseLandmarker.createFromOptions(vision, {
-baseOptions: {
-modelAssetPath: "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
-delegate: "GPU"
-},
-runningMode: "VIDEO",
-numPoses: 2
-});
-}
-badge.textContent = 'POSE AI ON';
-renderPoseLoop();
-} catch (err) {
-console.error(err);
-badge.textContent = 'POSE ERROR';
-skeletonEnabled = false;
-btn.classList.remove('active-toggle');
-}
-};
-
-const CONNECTIONS = [
-[11, 12], [11, 13], [13, 15], [12, 14], [14, 16],
-[11, 23], [12, 24], [23, 24],
-[23, 25], [25, 27], [24, 26], [26, 28]
-];
-
-function renderPoseLoop() {
-if (!skeletonEnabled) return;
-const video = document.getElementById('filmVideo');
-const canvas = document.getElementById('poseCanvas');
-const ctx = canvas.getContext('2d');
-
-if (video.readyState >= 2 && poseLandmarker) {
-if (canvas.width !== video.clientWidth || canvas.height !== video.clientHeight) {
-canvas.width = video.clientWidth;
-canvas.height = video.clientHeight;
-}
-
-if (video.currentTime !== lastVideoTime) {
-lastVideoTime = video.currentTime;
-const results = poseLandmarker.detectForVideo(video, performance.now());
-ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-if (results.landmarks) {
-results.landmarks.forEach((lm, idx) => {
-ctx.strokeStyle = idx === 0 ? '#FF2438' : '#FFD60A';
-ctx.lineWidth = 3.5;
-CONNECTIONS.forEach(([a, b]) => {
-if (lm[a] && lm[b]) {
-ctx.beginPath();
-ctx.moveTo(lm[a].x * canvas.width, lm[a].y * canvas.height);
-ctx.lineTo(lm[b].x * canvas.width, lm[b].y * canvas.height);
-ctx.stroke();
-}
-});
-[11,12,13,14,15,16,23,24,25,26,27,28].forEach(i => {
-if (lm[i]) {
-ctx.fillStyle = '#FFFFFF';
-ctx.beginPath();
-ctx.arc(lm[i].x * canvas.width, lm[i].y * canvas.height, 4.5, 0, Math.PI * 2);
-ctx.fill();
-ctx.strokeStyle = '#000';
-ctx.lineWidth = 1.5;
-ctx.stroke();
-}
-});
-});
-}
-}
-}
-requestAnimationFrame(renderPoseLoop);
-}
-</script>
+<!-- ATHLETE MEMORY MODAL -->
+<div id="memoryModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+<div class="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-md w-full p-5 space-y-3 msg-animate">
+<div class="flex items-center justify-between">
+<h3 class="text-base font-black text-white">AI Coach Athlete Memory</h3>
+<button onclick="closeMemoryModal()" class="text-zinc-400 hover:text-white font-bold">✕</button>
+</div>
+<p class="text-xs text-zinc-400">
+The AI Coach automatically updates this profile when you tag clips or run film breakdowns—or you can edit your strengths and goals directly below:
+</p>
+<textarea id="memoryEditor" rows="8" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl p-3 text-xs text-zinc-200 leading-relaxed focus:outline-none focus:border-red-500"></textarea>
+<div class="flex gap-2">
+<button onclick="resetMemory()" class="btn-tactile bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-bold text-xs px-3 py-2.5 rounded-xl">Reset</button>
+<button onclick="saveMemoryManual()" class="btn-tactile flex-1 bg-red-600 hover:bg-red-500 text-white font-bold text-xs py-2.5 rounded-xl">Save Athlete Profile</button>
+</div>
+</div>
+</div>
 
 <script>
-const GEMINI_MODEL = 'gemini-3.5-flash-lite';
+// ==================== STATE & STORAGE ====================
+const STORAGE_KEYS = {
+API_KEY: 'wf_v3_gemini_key',
+MEMORY: 'wf_v3_athlete_memory',
+CHAT: 'wf_v3_chat_history',
+SCOUTS: 'wf_v3_saved_scouts'
+};
 
-/* ==================== NAVIGATION ==================== */
-function switchTab(tab) {
-document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-document.getElementById('view-' + tab).classList.add('active');
-document.getElementById('nav-' + tab).classList.add('active');
-if (tab === 'film') resizeDrawCanvas();
+const DEFAULT_MEMORY = `ATHLETE PROFILE & FILM MEMORY:
+- Strengths: Snap-downs, collar ties, double-leg finishes, heavy top pressure.
+- Areas to Improve: Keeping hips low on sprawls, avoiding reaching back from bottom/neutral, faster reshots after down-blocks.
+- Recent Film Notes: None logged yet.`;
+
+let clips = []; // { id, name, file, url, tags: [{time, label, type}] }
+let activeClipId = null;
+let isDrawing = false;
+let drawModeEnabled = false;
+let oppFiles = [];
+let latestScoutText = '';
+let chatAttachment = null; // { file, name, type, mimeType }
+
+// Shadow Wrestling Fundamental Moves
+const SHADOW_MOVES = [
+{ name: "LEVEL CHANGE", cat: "offense", tip: "Drop hips & chest straight down—do not bend at the waist." },
+{ name: "DOUBLE-LEG SHOT", cat: "offense", tip: "Penetration step deep between feet, head up in ribs, drive across." },
+{ name: "SINGLE-LEG SHOT", cat: "offense", tip: "Head inside on chest, pinch knees tight, run the pipe." },
+{ name: "SNAP-DOWN & SPIN", cat: "offense", tip: "Pull head to mat, clear hands, circle fast behind hips." },
+{ name: "RESHOT", cat: "offense", tip: "Right after sprawl or block—beat their recovery stance." },
+{ name: "SPRAWL", cat: "defense", tip: "Shoelaces to mat, hips heavy, chest on their shoulders." },
+{ name: "DOWN-BLOCK", cat: "defense", tip: "Forearm to shoulder/head, step lead leg back, keep stance." },
+{ name: "FAKE & CIRCLE", cat: "defense", tip: "Heavy hand/level fake to draw their reach, circle to angle." },
+{ name: "HIP HEIST / CLEAR", cat: "defense", tip: "Explode hips out, clear wrists, square back to neutral." }
+];
+
+let shadowFocus = 'all';
+let shadowPace = 4;
+let shadowSecondsLeft = 120;
+let shadowRunning = false;
+let shadowInterval = null;
+let cueCounter = 0;
+let repCount = 0;
+
+// ==================== INITIALIZATION ====================
+window.addEventListener('DOMContentLoaded', () => {
+if (!localStorage.getItem(STORAGE_KEYS.MEMORY)) {
+localStorage.setItem(STORAGE_KEYS.MEMORY, DEFAULT_MEMORY);
 }
+updateApiBtnStatus();
+renderChatHistory();
+renderSavedScouts();
+renderShadowPills();
+setupCanvasDrawing();
+});
 
-/* ==================== API KEY MANAGEMENT ==================== */
-const KEY_STORAGE = 'wrestleflow_gemini_key_v2';
+function switchTab(tabName) {
+document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+const activeSection = document.getElementById(`tab-${tabName}`);
+activeSection.classList.remove('hidden');
+activeSection.classList.remove('tab-animate');
+void activeSection.offsetWidth;
+activeSection.classList.add('tab-animate');
 
-function getSavedKey() {
-return (localStorage.getItem(KEY_STORAGE) || '').trim();
-}
-
-function updateApiBadge() {
-const key = getSavedKey();
-const dot = document.getElementById('apiStatusDot');
-const label = document.getElementById('apiStatusLabel');
-if (key && key.length > 12) {
-dot.classList.add('ready');
-label.textContent = 'Key Ready';
+['film', 'scout', 'coach', 'shadow'].forEach(t => {
+const btn = document.getElementById(`nav-${t}`);
+if (t === tabName) {
+btn.className = 'btn-tactile flex flex-col items-center justify-center py-1.5 rounded-xl bg-red-600/15 text-red-400';
 } else {
-dot.classList.remove('ready');
-label.textContent = 'Set API Key';
+btn.className = 'btn-tactile flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 hover:text-zinc-200';
+}
+});
+}
+
+// ==================== API KEY & MEMORY MODALS ====================
+function updateApiBtnStatus() {
+const key = localStorage.getItem(STORAGE_KEYS.API_KEY);
+const btn = document.getElementById('apiKeyBtn');
+if (key && key.length > 10) {
+btn.innerHTML = `<span class="text-emerald-400">●</span> Key Ready`;
+} else {
+btn.innerHTML = `<span class="text-red-400">●</span> Set API Key`;
 }
 }
 
 function openApiModal() {
-document.getElementById('apiKeyInput').value = getSavedKey();
-document.getElementById('apiTestFeedback').textContent = '';
-document.getElementById('apiModal').classList.add('open');
+document.getElementById('apiKeyInput').value = localStorage.getItem(STORAGE_KEYS.API_KEY) || '';
+document.getElementById('apiModal').classList.remove('hidden');
 }
-
-function closeApiModal() {
-document.getElementById('apiModal').classList.remove('open');
-}
-
-async function pasteFromClipboard() {
-const feedback = document.getElementById('apiTestFeedback');
-const input = document.getElementById('apiKeyInput');
-try {
-const text = await navigator.clipboard.readText();
-if (text && text.trim()) {
-input.value = text.trim();
-feedback.style.color = '#22C55E';
-feedback.textContent = '✓ Pasted from clipboard! Now tap Test Key.';
-} else {
-feedback.style.color = '#FFD60A';
-feedback.textContent = 'Clipboard empty — tap & hold inside the box above and tap Paste.';
-}
-} catch (err) {
-input.focus();
-feedback.style.color = '#FFD60A';
-feedback.textContent = 'iOS blocked auto-paste: tap & hold the box above and hit Paste.';
-}
-}
-
-function clearApiKey() {
-document.getElementById('apiKeyInput').value = '';
-localStorage.removeItem(KEY_STORAGE);
-updateApiBadge();
-const feedback = document.getElementById('apiTestFeedback');
-feedback.style.color = '#A1A1AA';
-feedback.textContent = 'Key cleared.';
-}
-
+function closeApiModal() { document.getElementById('apiModal').classList.add('hidden'); }
 function saveApiKey() {
 const val = document.getElementById('apiKeyInput').value.trim();
-const feedback = document.getElementById('apiTestFeedback');
-if (!val) {
-feedback.style.color = '#FF2438';
-feedback.textContent = 'Please paste your API key first.';
-return;
-}
-localStorage.setItem(KEY_STORAGE, val);
-updateApiBadge();
-feedback.style.color = '#22C55E';
-feedback.textContent = '✓ Key saved to device!';
-setTimeout(closeApiModal, 700);
+localStorage.setItem(STORAGE_KEYS.API_KEY, val);
+updateApiBtnStatus();
+closeApiModal();
 }
 
-async function testApiKey() {
-const key = document.getElementById('apiKeyInput').value.trim();
-const feedback = document.getElementById('apiTestFeedback');
-if (!key) {
-feedback.style.color = '#FF2438';
-feedback.textContent = 'Paste a key first before testing.';
-return;
+function openMemoryModal() {
+document.getElementById('memoryEditor').value = localStorage.getItem(STORAGE_KEYS.MEMORY) || DEFAULT_MEMORY;
+document.getElementById('memoryModal').classList.remove('hidden');
 }
-feedback.style.color = '#FFD60A';
-feedback.textContent = 'Testing connection to Gemini 3.5 Flash-Lite...';
+function closeMemoryModal() { document.getElementById('memoryModal').classList.add('hidden'); }
+function saveMemoryManual() {
+localStorage.setItem(STORAGE_KEYS.MEMORY, document.getElementById('memoryEditor').value);
+closeMemoryModal();
+}
+function resetMemory() {
+document.getElementById('memoryEditor').value = DEFAULT_MEMORY;
+localStorage.setItem(STORAGE_KEYS.MEMORY, DEFAULT_MEMORY);
+}
 
-try {
-const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(key)}`, {
+function appendToMemory(noteLine) {
+let current = localStorage.getItem(STORAGE_KEYS.MEMORY) || DEFAULT_MEMORY;
+const dateStr = new Date().toLocaleDateString();
+current += `\n- [${dateStr}] ${noteLine}`;
+// Keep memory concise (last ~2500 chars)
+if (current.length > 2500) {
+current = current.slice(current.length - 2500);
+}
+localStorage.setItem(STORAGE_KEYS.MEMORY, current);
+}
+
+// ==================== GEMINI MULTIMODAL HELPER ====================
+function fileToBase64(file) {
+return new Promise((resolve, reject) => {
+const reader = new FileReader();
+reader.onload = () => {
+const base64 = reader.result.split(',')[1];
+resolve(base64);
+};
+reader.onerror = reject;
+reader.readAsDataURL(file);
+});
+}
+
+async function callGemini({ prompt, files = [], systemInstruction = '' }) {
+const apiKey = localStorage.getItem(STORAGE_KEYS.API_KEY);
+if (!apiKey) {
+openApiModal();
+throw new Error('Please paste your Google AI Studio API key first.');
+}
+
+const parts = [];
+for (const f of files) {
+if (f.size > 24 * 1024 * 1024) {
+throw new Error(`"${f.name}" is over 24MB. Trim the clip to 15–30 seconds for fast mobile AI upload.`);
+}
+const b64 = await fileToBase64(f);
+parts.push({
+inlineData: {
+mimeType: f.type || 'video/mp4',
+data: b64
+}
+});
+}
+parts.push({ text: prompt });
+
+const body = {
+contents: [{ role: 'user', parts }]
+};
+if (systemInstruction) {
+body.systemInstruction = { parts: [{ text: systemInstruction }] };
+}
+
+const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+const res = await fetch(url, {
 method: 'POST',
 headers: { 'Content-Type': 'application/json' },
-body: JSON.stringify({
-contents: [{ parts: [{ text: 'Reply with OK' }] }]
-})
+body: JSON.stringify(body)
 });
+
 const data = await res.json();
-if (res.ok && data.candidates) {
-localStorage.setItem(KEY_STORAGE, key);
-updateApiBadge();
-feedback.style.color = '#22C55E';
-feedback.textContent = '✓ Connected! Gemini 3.5 Flash-Lite is active & saved.';
-} else {
-feedback.style.color = '#FF2438';
-feedback.textContent = '✗ Error: ' + (data.error?.message || 'Invalid API key');
+if (!res.ok) {
+throw new Error(data.error?.message || 'Gemini API error');
 }
-} catch (e) {
-feedback.style.color = '#FF2438';
-feedback.textContent = '✗ Network error: ' + e.message;
-}
+return data.candidates?.[0]?.content?.parts?.[0]?.text || 'No response returned.';
 }
 
-/* ==================== FILM ROOM & TELESTRATOR ==================== */
-const video = document.getElementById('filmVideo');
-const scrubber = document.getElementById('videoScrubber');
-const drawCanvas = document.getElementById('drawCanvas');
-const drawCtx = drawCanvas.getContext('2d');
-let currentVideoFile = null;
-let isDrawing = false;
+// ==================== TAB 1: MULTI-CLIP FILM ROOM ====================
+function handleFilmFiles(event) {
+const selected = Array.from(event.target.files || []);
+if (!selected.length) return;
 
-document.getElementById('videoFileInput').addEventListener('change', (e) => {
-const file = e.target.files[0];
-if (!file) return;
-currentVideoFile = file;
+selected.forEach((file, idx) => {
+const id = 'clip_' + Date.now() + '_' + idx;
 const url = URL.createObjectURL(file);
-video.src = url;
-document.getElementById('videoPlaceholder').style.display = 'none';
-video.onloadedmetadata = () => {
-scrubber.max = video.duration || 100;
-resizeDrawCanvas();
-updateTimeDisplay();
-};
+clips.push({
+id,
+name: file.name.replace(/\.[^/.]+$/, '').slice(0, 18),
+file,
+url,
+tags: []
+});
 });
 
-function resizeDrawCanvas() {
-const stage = document.getElementById('videoStage');
-drawCanvas.width = stage.clientWidth;
-drawCanvas.height = stage.clientHeight;
-drawCtx.lineCap = 'round';
-drawCtx.lineJoin = 'round';
-drawCtx.strokeStyle = '#FFD60A';
-drawCtx.lineWidth = 4;
+document.getElementById('clipCount').textContent = clips.length;
+renderClipQueue();
+if (!activeClipId && clips.length > 0) {
+selectClip(clips[0].id);
+} else {
+selectClip(clips[clips.length - 1].id);
+}
 }
 
-window.addEventListener('resize', resizeDrawCanvas);
+function renderClipQueue() {
+const bar = document.getElementById('clipQueueBar');
+if (!clips.length) {
+bar.innerHTML = `<div class="text-xs text-zinc-500 py-2 px-1">Load 1 or more clips (Period 1, 2, 3) to scrub, draw & analyze.</div>`;
+return;
+}
+bar.innerHTML = clips.map((c, i) => {
+const active = c.id === activeClipId;
+return `
+<button onclick="selectClip('${c.id}')" class="btn-tactile shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold border flex items-center gap-1.5 ${active ? 'bg-red-600/20 border-red-500 text-white' : 'bg-zinc-950 border-zinc-800 text-zinc-400'}">
+<span>Clip ${i + 1}: ${c.name}</span>
+</button>
+`;
+}).join('');
+}
 
-function getPos(e) {
-const rect = drawCanvas.getBoundingClientRect();
-const touch = e.touches ? e.touches[0] : e;
-return {
-x: touch.clientX - rect.left,
-y: touch.clientY - rect.top
+function selectClip(id) {
+activeClipId = id;
+const clip = clips.find(c => c.id === id);
+if (!clip) return;
+
+renderClipQueue();
+const video = document.getElementById('filmVideo');
+const empty = document.getElementById('filmEmptyState');
+const badge = document.getElementById('videoTimeBadge');
+
+video.src = clip.url;
+video.classList.remove('hidden');
+empty.classList.add('hidden');
+badge.classList.remove('hidden');
+clearCanvas();
+renderClipTags();
+
+video.ontimeupdate = () => {
+badge.textContent = formatTime(video.currentTime);
 };
 }
 
-drawCanvas.addEventListener('pointerdown', (e) => {
-isDrawing = true;
-const p = getPos(e);
-drawCtx.beginPath();
-drawCtx.moveTo(p.x, p.y);
-});
-
-drawCanvas.addEventListener('pointermove', (e) => {
-if (!isDrawing) return;
-const p = getPos(e);
-drawCtx.lineTo(p.x, p.y);
-drawCtx.stroke();
-});
-
-window.addEventListener('pointerup', () => { isDrawing = false; });
-
-function clearDrawing() {
-drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+function formatTime(sec) {
+const m = Math.floor(sec / 60).toString().padStart(2, '0');
+const s = (sec % 60).toFixed(1).padStart(4, '0');
+return `${m}:${s}`;
 }
 
 function togglePlay() {
-if (!video.src) return;
-if (video.paused) {
-video.play();
-document.getElementById('playPauseBtn').textContent = '⏸ Pause';
-} else {
-video.pause();
-document.getElementById('playPauseBtn').textContent = '▶ Play';
-}
+const v = document.getElementById('filmVideo');
+if (!v.src) return;
+v.paused ? v.play() : v.pause();
 }
 
 function setSpeed(rate) {
-video.playbackRate = rate;
-document.querySelectorAll('.speed-btn').forEach(b => {
-b.classList.toggle('active-toggle', parseFloat(b.dataset.speed) === rate);
+const v = document.getElementById('filmVideo');
+v.playbackRate = rate;
+['025', '05', '1'].forEach(k => {
+document.getElementById(`spd-${k}`).className = 'btn-tactile bg-zinc-900 border border-zinc-800 text-zinc-300 font-semibold text-xs py-2.5 rounded-xl';
 });
+const map = { 0.25: '025', 0.5: '05', 1: '1' };
+document.getElementById(`spd-${map[rate]}`).className = 'btn-tactile bg-zinc-800 border border-red-500/50 text-white font-semibold text-xs py-2.5 rounded-xl';
 }
 
 function stepFrame(dir) {
-if (!video.src) return;
-video.pause();
-document.getElementById('playPauseBtn').textContent = '▶ Play';
-video.currentTime = Math.max(0, Math.min(video.duration || 0, video.currentTime + dir * (1 / 30)));
+const v = document.getElementById('filmVideo');
+if (!v.src) return;
+v.pause();
+v.currentTime = Math.max(0, v.currentTime + dir * 0.033);
 }
 
-video.addEventListener('timeupdate', () => {
-scrubber.value = video.currentTime;
-updateTimeDisplay();
-});
-
-video.addEventListener('ended', () => {
-document.getElementById('playPauseBtn').textContent = '▶ Play';
-});
-
-scrubber.addEventListener('input', () => {
-video.currentTime = parseFloat(scrubber.value);
-updateTimeDisplay();
-});
-
-function formatTime(sec) {
-if (!isFinite(sec)) return '0:00.0';
-const m = Math.floor(sec / 60);
-const s = Math.floor(sec % 60).toString().padStart(2, '0');
-const d = Math.floor((sec % 1) * 10);
-return `${m}:${s}.${d}`;
-}
-
-function updateTimeDisplay() {
-document.getElementById('timeDisplay').textContent =
-`${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
-}
-
-function jumpToTimestamp(seconds) {
-switchTab('film');
-if (video.src) {
-video.currentTime = Math.min(video.duration || seconds, Math.max(0, seconds));
-video.pause();
-document.getElementById('playPauseBtn').textContent = '▶ Play';
+function toggleDrawMode() {
+drawModeEnabled = !drawModeEnabled;
+const btn = document.getElementById('drawToggleBtn');
+const canvas = document.getElementById('drawCanvas');
+if (drawModeEnabled) {
+btn.textContent = 'Draw: ON';
+btn.className = 'btn-tactile bg-red-600/20 border border-red-500 text-red-300 font-bold text-xs py-2.5 rounded-xl';
+canvas.classList.remove('pointer-events-none');
+} else {
+btn.textContent = 'Draw: OFF';
+btn.className = 'btn-tactile bg-zinc-900 border border-zinc-800 text-zinc-200 font-semibold text-xs py-2.5 rounded-xl';
+canvas.classList.add('pointer-events-none');
 }
 }
 
-/* ==================== MISTAKE LOGGING ==================== */
-const LOG_STORAGE = 'wrestleflow_logs_v2';
+function setupCanvasDrawing() {
+const canvas = document.getElementById('drawCanvas');
+const ctx = canvas.getContext('2d');
 
-function getLogs() {
-try { return JSON.parse(localStorage.getItem(LOG_STORAGE) || '[]'); }
-catch { return []; }
+function resize() {
+const rect = canvas.getBoundingClientRect();
+canvas.width = rect.width;
+canvas.height = rect.height;
+}
+window.addEventListener('resize', resize);
+resize();
+
+const getPos = (e) => {
+const rect = canvas.getBoundingClientRect();
+const touch = e.touches ? e.touches[0] : e;
+return { x: touch.clientX - rect.left, y: touch.clientY - rect.top };
+};
+
+const start = (e) => {
+if (!drawModeEnabled) return;
+isDrawing = true;
+resize();
+const p = getPos(e);
+ctx.beginPath();
+ctx.moveTo(p.x, p.y);
+ctx.strokeStyle = '#ef4444';
+ctx.lineWidth = 3;
+ctx.lineCap = 'round';
+};
+
+const move = (e) => {
+if (!isDrawing || !drawModeEnabled) return;
+e.preventDefault();
+const p = getPos(e);
+ctx.lineTo(p.x, p.y);
+ctx.stroke();
+};
+
+const end = () => { isDrawing = false; };
+
+canvas.addEventListener('mousedown', start);
+canvas.addEventListener('mousemove', move);
+window.addEventListener('mouseup', end);
+canvas.addEventListener('touchstart', start, { passive: false });
+canvas.addEventListener('touchmove', move, { passive: false });
+canvas.addEventListener('touchend', end);
 }
 
-function renderLogs() {
-const logs = getLogs();
-const container = document.getElementById('logListContainer');
-if (!logs.length) {
-container.innerHTML = `<div style="font-size:13px; color:var(--muted); text-align:center; padding:18px 0;">No tagged moments yet. Pause a clip in Film Room and tap a mistake chip to log it here.</div>`;
+function clearCanvas() {
+const canvas = document.getElementById('drawCanvas');
+const ctx = canvas.getContext('2d');
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+function addTag(label, type) {
+const clip = clips.find(c => c.id === activeClipId);
+const v = document.getElementById('filmVideo');
+if (!clip) return alert('Load a video clip first.');
+
+const time = formatTime(v.currentTime || 0);
+clip.tags.push({ time, rawTime: v.currentTime || 0, label, type });
+renderClipTags();
+appendToMemory(`Film Tag (${clip.name} @ ${time}): ${type === 'strength' ? 'Strength' : 'Mistake'} - ${label}`);
+}
+
+function renderClipTags() {
+const clip = clips.find(c => c.id === activeClipId);
+const list = document.getElementById('clipTagsList');
+if (!clip || !clip.tags.length) {
+list.innerHTML = '';
 return;
 }
-container.innerHTML = logs.map((item) => `
-<div class="log-entry">
-<div>
-<div style="font-weight:800; font-size:14px;">${item.tag}</div>
-<div style="font-size:11px; color:var(--muted);">${item.date}</div>
-</div>
-<button class="obs-time" onclick="jumpToTimestamp(${item.time})">${formatTime(item.time)}</button>
+list.innerHTML = clip.tags.map(t => `
+<div onclick="jumpToTime(${t.rawTime})" class="btn-tactile cursor-pointer flex items-center justify-between bg-zinc-950 border border-zinc-800 px-2.5 py-1.5 rounded-lg text-xs">
+<span class="font-semibold ${t.type === 'strength' ? 'text-emerald-400' : 'text-red-400'}">${t.label}</span>
+<span class="font-mono text-zinc-400">${t.time}</span>
 </div>
 `).join('');
 }
 
-function logMistake(tag) {
-const logs = getLogs();
-logs.unshift({
-tag,
-time: video.currentTime || 0,
-date: new Date().toLocaleDateString()
-});
-localStorage.setItem(LOG_STORAGE, JSON.stringify(logs));
-renderLogs();
+function jumpToTime(sec) {
+const v = document.getElementById('filmVideo');
+v.currentTime = sec;
+v.pause();
 }
 
-function clearLogs() {
-localStorage.removeItem(LOG_STORAGE);
-renderLogs();
-}
+async function analyzeCurrentClip() {
+const clip = clips.find(c => c.id === activeClipId);
+if (!clip) return alert('Please add and select a video clip first.');
 
-/* ==================== AI VIDEO COACH ==================== */
-async function extractClipFrames(videoEl, count = 6) {
-return new Promise((resolve) => {
-const duration = videoEl.duration || 5;
-const canvas = document.createElement('canvas');
-const scale = Math.min(1, 640 / (videoEl.videoWidth || 640));
-canvas.width = (videoEl.videoWidth || 640) * scale;
-canvas.height = (videoEl.videoHeight || 360) * scale;
-const ctx = canvas.getContext('2d');
-const frames = [];
-let idx = 0;
-
-function captureNext() {
-if (idx >= count) {
-resolve(frames);
-return;
-}
-const t = Math.min(duration - 0.05, (duration / (count + 1)) * (idx + 1));
-videoEl.currentTime = Math.max(0, t);
-videoEl.onseeked = () => {
-ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
-const base64 = canvas.toDataURL('image/jpeg', 0.72).split(',')[1];
-frames.push({ timeSec: Math.round(t), base64 });
-idx++;
-captureNext();
-};
-}
-captureNext();
-});
-}
-
-async function runAiVideoAnalysis() {
-const apiKey = getSavedKey();
-const statusEl = document.getElementById('coachStatusMsg');
-const btn = document.getElementById('analyzeBtn');
-
-if (!apiKey) {
-openApiModal();
-return;
-}
-
-if (!video.src) {
-statusEl.style.display = 'block';
-statusEl.style.color = '#FF2438';
-statusEl.textContent = '⚠️ Pick or upload a video clip first!';
-return;
-}
-
+const btn = document.getElementById('analyzeFilmBtn');
+const out = document.getElementById('filmAiOutput');
 btn.disabled = true;
-btn.innerHTML = '<span class="spinner"></span> Studying...';
-statusEl.style.display = 'block';
-statusEl.style.color = '#FFD60A';
+btn.textContent = 'Analyzing Film & Updating Memory...';
+out.classList.remove('hidden');
+out.textContent = 'Watching clip and checking against your athlete profile...';
 
 try {
-video.pause();
-const style = document.getElementById('styleSelect').value;
-const focus = document.getElementById('focusSelect').value;
-const notes = document.getElementById('coachNotesInput').value.trim();
+const memory = localStorage.getItem(STORAGE_KEYS.MEMORY) || DEFAULT_MEMORY;
+const tagSummary = clip.tags.map(t => `${t.time}: ${t.label} (${t.type})`).join(', ') || 'None';
 
-const parts = [];
-let usedFullVideo = false;
+const reply = await callGemini({
+files: [clip.file],
+systemInstruction: `You are an elite high school & collegiate wrestling coach. Be direct, tactical, and concise. Use bullet points.`,
+prompt: `Review my wrestling clip "${clip.name}".
+My Saved Athlete Profile:
+${memory}
 
-if (currentVideoFile && currentVideoFile.size <= 18 * 1024 * 1024) {
-statusEl.textContent = 'Uploading full video clip to Gemini Vision...';
-const uploadRes = await fetch(`https://generativelanguage.googleapis.com/upload/v1beta/files?uploadType=media&key=${encodeURIComponent(apiKey)}`, {
-method: 'POST',
-headers: {
-'Content-Type': currentVideoFile.type || 'video/mp4',
-'X-Goog-Upload-Protocol': 'raw'
-},
-body: currentVideoFile
+Timestamp tags I marked on this clip: ${tagSummary}
+
+Provide:
+1. WHAT I DID WELL (specific timestamps/moves)
+2. KEY FIXES NEEDED (stance, hip position, hand-fighting, or finish)
+3. MEMORY UPDATE: End with a single line starting with "MEMORY_SUMMARY:" summarizing 1 strength and 1 mistake observed here.`
 });
 
-if (uploadRes.ok) {
-const uploadData = await uploadRes.json();
-const fileUri = uploadData.file?.uri;
-const fileName = uploadData.file?.name;
-
-if (fileUri && fileName) {
-for (let attempt = 0; attempt < 15; attempt++) {
-const checkRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/${fileName}?key=${encodeURIComponent(apiKey)}`);
-const checkData = await checkRes.json();
-if (checkData.state === 'ACTIVE') {
-parts.push({ fileData: { mimeType: currentVideoFile.type || 'video/mp4', fileUri } });
-usedFullVideo = true;
-break;
+out.textContent = reply;
+const memMatch = reply.match(/MEMORY_SUMMARY:(.*)/i);
+if (memMatch && memMatch[1]) {
+appendToMemory(`Clip "${clip.name}": ${memMatch[1].trim()}`);
 }
-await new Promise(r => setTimeout(r, 1500));
-}
-}
-}
-}
-
-if (!usedFullVideo) {
-statusEl.textContent = 'Extracting sequential frames across clip...';
-const frames = await extractClipFrames(video, 6);
-frames.forEach(f => {
-parts.push({ text: `Frame at ${f.timeSec}s:` });
-parts.push({ inlineData: { mimeType: 'image/jpeg', data: f.base64 } });
-});
-}
-
-statusEl.textContent = 'Analyzing stance, hip level, defense & scrambles...';
-
-const prompt = `You are an elite high school & collegiate wrestling coach analyzing a ${style} wrestling clip focused on: ${focus}.
-${notes ? 'Wrestler note: ' + notes : ''}
-Study the movement, stance, hip height, head position, hand fighting, sprawl timing, and transitions.
-Return ONLY valid JSON matching this exact structure (no markdown):
-{
-"headline": "Short 6-9 word coaching summary",
-"overallScore": 7.8,
-"confidence": "94.8%",
-"neutral": 7.6,
-"defense": 6.5,
-"top": 8.0,
-"tactical": 7.5,
-"observations": [
-{ "seconds": 2, "text": "Specific feedback on what went right or wrong at this timestamp and how to improve it." },
-{ "seconds": 6, "text": "Second timestamped observation with concrete mechanical fix." },
-{ "seconds": 10, "text": "Third timestamped observation on positioning or finish." }
-],
-"drill": "Specific 1-2 sentence corrective drill to run at practice."
-}`;
-
-parts.push({ text: prompt });
-
-const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-method: 'POST',
-headers: { 'Content-Type': 'application/json' },
-body: JSON.stringify({
-contents: [{ parts }],
-generationConfig: {
-responseMimeType: 'application/json',
-temperature: 0.3
-}
-})
-});
-
-const result = await response.json();
-if (!response.ok) {
-throw new Error(result.error?.message || 'Gemini API request failed');
-}
-
-const rawText = result.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
-const parsed = JSON.parse(rawText);
-
-renderAiScorecard(parsed);
-statusEl.style.color = '#22C55E';
-statusEl.textContent = usedFullVideo
-? '✓ Full video breakdown complete!'
-: '✓ Sequence breakdown complete!';
 } catch (err) {
-console.error(err);
-statusEl.style.color = '#FF2438';
-statusEl.textContent = '✗ ' + err.message;
+out.textContent = 'Error: ' + err.message;
 } finally {
 btn.disabled = false;
-btn.textContent = '⚡ Analyze Clip';
+btn.textContent = 'AI Breakdown & Update My Memory';
 }
 }
 
-function renderAiScorecard(data) {
-document.getElementById('aiResultContainer').style.display = 'block';
-document.getElementById('aiHeadline').textContent = data.headline || 'Match breakdown ready';
-document.getElementById('aiConfidence').textContent = `AI Confidence: ${data.confidence || '94.5%'}`;
-document.getElementById('aiOverallScore').textContent = Number(data.overallScore || 7.5).toFixed(1);
+// ==================== TAB 2: OPPONENT SCOUTING LAB ====================
+function handleOppFiles(event) {
+oppFiles = Array.from(event.target.files || []);
+const label = document.getElementById('oppFileLabel');
+if (oppFiles.length) {
+label.textContent = `${oppFiles.length} clip(s) selected: ${oppFiles.map(f => f.name).join(', ')}`;
+label.classList.add('text-emerald-400');
+}
+}
 
-const setSkill = (idScore, idBar, val) => {
-const num = Math.max(0, Math.min(10, Number(val) || 7));
-document.getElementById(idScore).textContent = `${num.toFixed(1)}/10`;
-document.getElementById(idBar).style.width = `${num * 10}%`;
-};
+async function runOpponentScout() {
+if (!oppFiles.length) return alert('Upload at least 1 clip or screenshot of your opponent first.');
 
-setSkill('scoreNeutral', 'barNeutral', data.neutral);
-setSkill('scoreDefense', 'barDefense', data.defense);
-setSkill('scoreTop', 'barTop', data.top);
-setSkill('scoreTactical', 'barTactical', data.tactical);
+const name = document.getElementById('oppName').value.trim() || 'Upcoming Opponent';
+const notes = document.getElementById('oppNotes').value.trim() || 'No extra notes';
+const btn = document.getElementById('scoutRunBtn');
+const card = document.getElementById('scoutResultCard');
+const out = document.getElementById('scoutOutputText');
 
-const obsList = document.getElementById('observationsList');
-obsList.innerHTML = (data.observations || []).map(obs => `
-<div class="obs-item">
-<button class="obs-time" onclick="jumpToTimestamp(${Number(obs.seconds) || 0})">${obs.seconds || 0}s ▶</button>
-<div style="font-size:13px; line-height:1.4;">${obs.text}</div>
+btn.disabled = true;
+btn.textContent = 'Scouting Opponent Tendencies...';
+card.classList.remove('hidden');
+out.textContent = 'Breaking down opponent stance, setups, and counter opportunities...';
+
+try {
+const memory = localStorage.getItem(STORAGE_KEYS.MEMORY) || DEFAULT_MEMORY;
+const report = await callGemini({
+files: oppFiles,
+systemInstruction: `You are an elite wrestling scout and match strategist. Analyze the opponent in the footage and build a counter game plan matched specifically to the user's strengths.`,
+prompt: `Scout Opponent: ${name} (${notes}).
+My Athlete Profile & Best Moves:
+${memory}
+
+Break down:
+1. OPPONENT TENDENCIES (lead leg, favorite ties/setups, primary takedown, defensive reaction)
+2. EXPLOITABLE HABITS (where they leave angles, reach, or hang their head)
+3. MY COUNTER GAME PLAN (exact 3-step strategy using MY strengths to beat them)`
+});
+
+latestScoutText = `Opponent: ${name}\n${report}`;
+out.textContent = report;
+
+const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.SCOUTS) || '[]');
+saved.unshift({ id: Date.now(), name, date: new Date().toLocaleDateString(), text: report });
+localStorage.setItem(STORAGE_KEYS.SCOUTS, JSON.stringify(saved.slice(0, 10)));
+renderSavedScouts();
+} catch (err) {
+out.textContent = 'Error: ' + err.message;
+} finally {
+btn.disabled = false;
+btn.textContent = 'Analyze Tendencies & Build Counter Plan';
+}
+}
+
+function renderSavedScouts() {
+const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.SCOUTS) || '[]');
+const container = document.getElementById('savedScoutsList');
+if (!saved.length) {
+container.innerHTML = `<div class="text-xs text-zinc-500 px-1">No scouting reports saved yet.</div>`;
+return;
+}
+container.innerHTML = saved.map(s => `
+<div class="bg-zinc-900 border border-zinc-800 rounded-xl p-3 space-y-1">
+<div class="flex justify-between items-center">
+<span class="text-xs font-extrabold text-white">${s.name}</span>
+<span class="text-[10px] text-zinc-500">${s.date}</span>
+</div>
+<p class="text-xs text-zinc-400 line-clamp-3 whitespace-pre-wrap">${s.text}</p>
 </div>
 `).join('');
-
-document.getElementById('recommendedDrillText').textContent =
-data.drill || 'Run 3x1-minute shadow stance & sprawl rounds focusing on keeping hips below your opponent’s shoulders.';
 }
 
-/* ==================== SHADOW WRESTLING DRILL TIMER ==================== */
-const WRESTLING_MOVES = [
-{ name: 'DOUBLE LEG TAKEDOWN', cue: 'Level change, penetration step, drive across!' },
-{ name: 'SPRAWL & SPIN BEHIND', cue: 'Heavy hips to the mat, square up, circle behind!' },
-{ name: 'SNATCH SINGLE LEG', cue: 'Snap the head, change levels, head inside!' },
-{ name: 'FAKE & HIGH CROTCH', cue: 'Sell the level change, cut the corner hard!' },
-{ name: 'DOWNBLOCK & RE-ATTACK', cue: 'Forearms to shoulders, circle and shoot!' },
-{ name: 'STAND-UP & HAND CONTROL', cue: 'Inside hands, back pressure, clear the wrists!' },
-{ name: 'SNAP DOWN TO FRONT HEADLOCK', cue: 'Pull the crown, chin strap & elbow control!' },
-{ name: 'LOW SINGLE SWEEP', cue: 'Drop low to the ankle, forehead to knee!' },
-{ name: 'DUCK UNDER', cue: 'Clear the collar tie, pop the elbow, take the back!' }
-];
-
-let shadowInterval = null;
-let shadowRunning = false;
-let currentRound = 1;
-let timeLeft = 120;
-let voiceEnabled = true;
-let cueMode = 'random';
-let nextCueCountdown = 6;
-
-function toggleVoiceCues() {
-voiceEnabled = !voiceEnabled;
-const btn = document.getElementById('voiceToggleBtn');
-btn.textContent = voiceEnabled ? 'ON' : 'OFF';
-btn.classList.toggle('btn-green', voiceEnabled);
+function sendScoutToChat() {
+if (!latestScoutText) return;
+switchTab('coach');
+document.getElementById('chatInput').value = `Based on this scouting report, drill me on the exact sequence I should hit in Period 1:\n\n${latestScoutText.slice(0, 900)}`;
+sendChatMessage();
 }
 
-function setCueMode(mode) {
-cueMode = mode;
-document.getElementById('modeFixedBtn').classList.toggle('active', mode === 'fixed');
-document.getElementById('modeRandomBtn').classList.toggle('active', mode === 'random');
+// ==================== TAB 3: AI COACH CHAT WITH MEDIA & MEMORY ====================
+function handleChatMedia(event) {
+const file = event.target.files?.[0];
+if (!file) return;
+chatAttachment = {
+file,
+name: file.name,
+type: file.type.startsWith('video') ? 'VIDEO' : 'IMAGE'
+};
+document.getElementById('chatAttachType').textContent = chatAttachment.type;
+document.getElementById('chatAttachName').textContent = chatAttachment.name;
+document.getElementById('chatAttachmentPreview').classList.remove('hidden');
 }
 
-function speakMove(text) {
-if (!voiceEnabled || !('speechSynthesis' in window)) return;
+function clearChatAttachment() {
+chatAttachment = null;
+document.getElementById('chatMediaInput').value = '';
+document.getElementById('chatAttachmentPreview').classList.add('hidden');
+}
+
+function quickPrompt(text) {
+document.getElementById('chatInput').value = text;
+sendChatMessage();
+}
+
+function renderChatHistory() {
+const history = JSON.parse(localStorage.getItem(STORAGE_KEYS.CHAT) || '[]');
+const feed = document.getElementById('chatMessages');
+if (!history.length) {
+feed.innerHTML = `
+<div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-4 text-xs text-zinc-300 space-y-1.5">
+<div class="font-black text-red-400 uppercase tracking-wider">Coach Ready</div>
+<p>I have access to your saved Athlete Memory. Ask for a custom match game plan, send a clip or photo using the paperclip icon, or ask how to chain your best takedowns.</p>
+</div>
+`;
+return;
+}
+
+feed.innerHTML = history.map(m => {
+const isUser = m.role === 'user';
+return `
+<div class="msg-animate flex flex-col ${isUser ? 'items-end' : 'items-start'}">
+<div class="max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-wrap ${isUser ? 'bg-red-600 text-white font-medium' : 'bg-zinc-900 border border-zinc-800 text-zinc-200'}">
+${m.attachment ? `<div class="text-[10px] font-bold uppercase tracking-wider mb-1 opacity-80">[Attached ${m.attachment}]</div>` : ''}
+${m.text}
+</div>
+</div>
+`;
+}).join('');
+feed.scrollTop = feed.scrollHeight;
+}
+
+async function sendChatMessage() {
+const input = document.getElementById('chatInput');
+const text = input.value.trim();
+if (!text && !chatAttachment) return;
+
+const history = JSON.parse(localStorage.getItem(STORAGE_KEYS.CHAT) || '[]');
+const attachLabel = chatAttachment ? `${chatAttachment.type}: ${chatAttachment.name}` : null;
+const fileToSend = chatAttachment ? [chatAttachment.file] : [];
+
+history.push({ role: 'user', text: text || '(Sent media for analysis)', attachment: attachLabel });
+localStorage.setItem(STORAGE_KEYS.CHAT, JSON.stringify(history.slice(-20)));
+
+input.value = '';
+clearChatAttachment();
+renderChatHistory();
+
+const btn = document.getElementById('chatSendBtn');
+btn.disabled = true;
+btn.textContent = '...';
+
+try {
+const memory = localStorage.getItem(STORAGE_KEYS.MEMORY) || DEFAULT_MEMORY;
+const recentContext = history.slice(-6).map(h => `${h.role.toUpperCase()}: ${h.text}`).join('\n');
+
+const reply = await callGemini({
+files: fileToSend,
+systemInstruction: `You are the athlete's personal wrestling coach. Always use their Athlete Memory to personalize game plans, setups, and corrections. Keep answers punchy, practical, and easy to read on a phone.`,
+prompt: `ATHLETE MEMORY:
+${memory}
+
+RECENT CHAT:
+${recentContext}
+
+Respond directly to the athlete's latest message (and attached video/image if provided). If they share a new strength, mistake, or goal, include a brief "MEMORY_UPDATE: <note>" at the very end.`
+});
+
+const memMatch = reply.match(/MEMORY_UPDATE:(.*)/i);
+const cleanReply = reply.replace(/MEMORY_UPDATE:.*$/im, '').trim();
+if (memMatch && memMatch[1]) {
+appendToMemory(memMatch[1].trim());
+}
+
+history.push({ role: 'coach', text: cleanReply });
+localStorage.setItem(STORAGE_KEYS.CHAT, JSON.stringify(history.slice(-20)));
+renderChatHistory();
+} catch (err) {
+history.push({ role: 'coach', text: 'Error: ' + err.message });
+localStorage.setItem(STORAGE_KEYS.CHAT, JSON.stringify(history.slice(-20)));
+renderChatHistory();
+} finally {
+btn.disabled = false;
+btn.textContent = 'Send';
+}
+}
+
+// ==================== TAB 4: FUNDAMENTALS SHADOW WRESTLING ====================
+function getFilteredMoves() {
+if (shadowFocus === 'all') return SHADOW_MOVES;
+return SHADOW_MOVES.filter(m => m.cat === shadowFocus);
+}
+
+function renderShadowPills() {
+const moves = getFilteredMoves();
+document.getElementById('activeMovePills').innerHTML = moves.map(m => `
+<span class="text-[11px] font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 px-2 py-1 rounded-lg">${m.name}</span>
+`).join('');
+}
+
+function setShadowFocus(mode) {
+shadowFocus = mode;
+['all', 'defense', 'offense'].forEach(m => {
+const btn = document.getElementById(`focus-${m}`);
+btn.className = m === mode
+? 'btn-tactile text-xs font-bold py-2 rounded-xl bg-red-600 text-white'
+: 'btn-tactile text-xs font-bold py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-zinc-300';
+});
+renderShadowPills();
+}
+
+function updatePace(val) {
+shadowPace = parseInt(val, 10);
+document.getElementById('paceLabel').textContent = `Pace: Every ${shadowPace}s`;
+}
+
+function speakCue(text) {
+if (!('speechSynthesis' in window)) return;
 window.speechSynthesis.cancel();
 const utter = new SpeechSynthesisUtterance(text);
 utter.rate = 1.12;
-utter.pitch = 1.05;
+utter.pitch = 1.0;
 window.speechSynthesis.speak(utter);
 }
 
-function triggerNextMove(forceSpeak = false) {
-const pick = WRESTLING_MOVES[Math.floor(Math.random() * WRESTLING_MOVES.length)];
-document.getElementById('shadowMoveName').textContent = pick.name;
-document.getElementById('shadowMoveCue').textContent = pick.cue;
-if (shadowRunning || forceSpeak) speakMove(pick.name);
-nextCueCountdown = cueMode === 'fixed' ? 8 : (5 + Math.floor(Math.random() * 7));
-}
+function triggerShadowCue() {
+const pool = getFilteredMoves();
+const pick = pool[Math.floor(Math.random() * pool.length)];
+repCount++;
 
-function updateShadowDisplay() {
-const totalRounds = parseInt(document.getElementById('shadowRoundsSelect').value, 10);
-document.getElementById('shadowRoundLabel').textContent = `FOLKSTYLE • ROUND ${currentRound} OF ${totalRounds}`;
-const m = Math.floor(timeLeft / 60);
-const s = (timeLeft % 60).toString().padStart(2, '0');
-document.getElementById('shadowClock').textContent = `${m}:${s}`;
+document.getElementById('shadowMoveDisplay').textContent = pick.name;
+document.getElementById('shadowFormTip').textContent = pick.tip;
+document.getElementById('shadowCategoryTag').textContent = pick.cat === 'defense' ? 'DEFENSE / REACTION' : 'OFFENSE / ATTACK';
+document.getElementById('repCounter').textContent = repCount;
+
+const card = document.getElementById('shadowCard');
+card.classList.remove('cue-flash');
+void card.offsetWidth;
+card.classList.add('cue-flash');
+
+speakCue(pick.name.toLowerCase());
 }
 
 function toggleShadowTimer() {
@@ -1580,55 +1014,53 @@ const btn = document.getElementById('shadowStartBtn');
 if (shadowRunning) {
 shadowRunning = false;
 clearInterval(shadowInterval);
-btn.textContent = '▶ Resume';
+btn.textContent = 'Resume Round';
+document.getElementById('shadowRoundText').textContent = 'Paused';
 return;
 }
 
 shadowRunning = true;
-btn.textContent = '⏸ Pause';
-triggerNextMove(true);
+btn.textContent = 'Pause';
+document.getElementById('shadowRoundText').textContent = 'LIVE ROUND • WORK';
+triggerShadowCue();
 
 shadowInterval = setInterval(() => {
-timeLeft--;
-nextCueCountdown--;
+shadowSecondsLeft--;
+cueCounter++;
 
-if (timeLeft <= 0) {
-const totalRounds = parseInt(document.getElementById('shadowRoundsSelect').value, 10);
-if (currentRound < totalRounds) {
-currentRound++;
-timeLeft = parseInt(document.getElementById('shadowDurationSelect').value, 10);
-speakMove(`Round ${currentRound}! Wrestle!`);
-} else {
-shadowRunning = false;
+const m = Math.floor(shadowSecondsLeft / 60).toString().padStart(2, '0');
+const s = (shadowSecondsLeft % 60).toString().padStart(2, '0');
+document.getElementById('shadowTimerDisplay').textContent = `${m}:${s}`;
+
+if (shadowSecondsLeft <= 0) {
 clearInterval(shadowInterval);
-document.getElementById('shadowMoveName').textContent = 'SESSION COMPLETE!';
-document.getElementById('shadowMoveCue').textContent = 'Great pace — catch your breath';
-btn.textContent = '▶ Start Session';
-speakMove('Time! Great work on the mat.');
-timeLeft = 0;
-}
-} else if (nextCueCountdown <= 0) {
-triggerNextMove(true);
+shadowRunning = false;
+btn.textContent = 'Start Round';
+document.getElementById('shadowMoveDisplay').textContent = 'TIME • ROUND COMPLETE';
+speakCue('Time! Good round.');
+return;
 }
 
-updateShadowDisplay();
+if (cueCounter >= shadowPace) {
+cueCounter = 0;
+triggerShadowCue();
+}
 }, 1000);
 }
 
 function resetShadowTimer() {
-shadowRunning = false;
 clearInterval(shadowInterval);
-currentRound = 1;
-timeLeft = parseInt(document.getElementById('shadowDurationSelect').value, 10);
-document.getElementById('shadowStartBtn').textContent = '▶ Start Session';
-document.getElementById('shadowMoveName').textContent = 'READY ON THE WHISTLE';
-document.getElementById('shadowMoveCue').textContent = 'Stance, motion, fake & level change';
-updateShadowDisplay();
+shadowRunning = false;
+shadowSecondsLeft = 120;
+cueCounter = 0;
+repCount = 0;
+document.getElementById('shadowTimerDisplay').textContent = '02:00';
+document.getElementById('shadowMoveDisplay').textContent = 'STANCE & MOTION';
+document.getElementById('shadowFormTip').textContent = 'Elbows in, head up, hips low, circle & fake.';
+document.getElementById('shadowRoundText').textContent = '2:00 Period • Ready';
+document.getElementById('repCounter').textContent = '0';
+document.getElementById('shadowStartBtn').textContent = 'Start Round';
 }
-
-updateApiBadge();
-renderLogs();
-updateShadowDisplay();
 </script>
 </body>
 </html>
